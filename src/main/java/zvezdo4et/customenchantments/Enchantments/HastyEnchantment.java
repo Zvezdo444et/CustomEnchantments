@@ -84,7 +84,7 @@ public class HastyEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Спешный " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.hasty.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

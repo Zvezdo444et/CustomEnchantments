@@ -203,7 +203,7 @@ public class GrindstoneListener implements Listener {
         }
         if (hasCustomEnchant(upperItem, CurseIfritEnchantment.INSTANCE) ||
                 hasCustomEnchant(lowerItem, CurseIfritEnchantment.INSTANCE)) {
-            newLore.add(0, "§cПроклятие ифрита");
+            newLore.add(0, "§c" + LanguageManager.get("enchant.curseifrit.name"));
         }
 
         meta.setLore(newLore);
@@ -244,22 +244,10 @@ public class GrindstoneListener implements Listener {
         if (line == null) return false;
 
         String lowerLine = line.toLowerCase();
-        return lowerLine.contains("проклятие ифрита") ||
-                lowerLine.contains("громовержец") ||
-                lowerLine.contains("археология") ||
-                lowerLine.contains("огненные шипы") ||
-                lowerLine.contains("иссушение") ||
-                lowerLine.contains("заморозка") ||
-                lowerLine.contains("отравление") ||
-                lowerLine.contains("спешный") ||
-                lowerLine.contains("светлый след") ||
-                lowerLine.contains("премиум") ||
-                lowerLine.contains("обжиг") ||
-                lowerLine.contains("жажда крови") ||
-                lowerLine.contains("эффективная пахота") ||
-                lowerLine.contains("садоводство") ||
-                lowerLine.contains("пересадка")
-                ;
+        for (String name : LanguageManager.enchantNames()) {
+            if (lowerLine.contains(name)) return true;
+        }
+        return false;
     }
 
     private void giveExperienceForRemovedEnchants(GrindstoneInventory grindstone, Player player) {

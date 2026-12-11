@@ -84,7 +84,7 @@ public class PremiumEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Премиум " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.premium.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

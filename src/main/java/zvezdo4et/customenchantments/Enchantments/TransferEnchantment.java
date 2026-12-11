@@ -84,7 +84,7 @@ public class TransferEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Пересадка")
+        return Component.text(LanguageManager.get("enchant.transfer.name"))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

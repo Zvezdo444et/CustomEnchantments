@@ -85,7 +85,7 @@ public class FireSpikesEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Огненные шипы " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.firespikes.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

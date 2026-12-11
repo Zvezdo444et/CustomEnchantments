@@ -84,7 +84,7 @@ public class TillingEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Эффективная пахота " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.tilling.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

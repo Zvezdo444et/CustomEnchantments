@@ -9,6 +9,7 @@ import org.bukkit.entity.EntityCategory;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import zvezdo4et.customenchantments.Enchantments.LanguageManager;
 
 import java.util.Set;
 
@@ -33,7 +34,7 @@ public abstract class ProcreatorEnchantments extends Enchantment {
 
     public ProcreatorEnchantments(@NotNull NamespacedKey key, String displayName, int maxLevel, int minCost, int levelCost, int maxCost, int weight) {
         super(key);
-        this.displayName = displayName;
+        this.displayName = LanguageManager.get("enchant." + key.getKey() + ".name", displayName);
         this.maxLevel = maxLevel;
         this.minCost = minCost;
         this.levelCost = levelCost;

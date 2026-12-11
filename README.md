@@ -51,7 +51,7 @@ A plugin for Minecraft servers (Paper/Spigot, version 1.16.5) that expands the s
 
 ## 🛠 Technical information
 
-The plugin uses the `NamespacedKey` system to register enchantments (`customenchants:...`), ensuring compatibility with other plugins. Enchantments are integrated with the vanilla enchanting table, anvil, and grindstone.
+The plugin uses the `NamespacedKey` system to register enchantments (`customenchants:...`), ensuring compatibility with other plugins. Enchantments are integrated with the vanilla enchanting table, anvil, and grindstone. Interface language (messages and enchantment names) is configurable: set `language: en` or `language: ru` in `config.yml`; texts are stored in `lang/en.yml` and `lang/ru.yml`.
 
 ---
 

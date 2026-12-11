@@ -91,7 +91,7 @@ public class ArchaeologyEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Археология " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.archeology.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

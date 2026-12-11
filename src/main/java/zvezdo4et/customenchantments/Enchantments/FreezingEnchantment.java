@@ -84,7 +84,7 @@ public class FreezingEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Заморозка " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.freezing.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

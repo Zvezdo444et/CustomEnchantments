@@ -84,7 +84,7 @@ public class PoisoningEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Отравление " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.poisoning.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

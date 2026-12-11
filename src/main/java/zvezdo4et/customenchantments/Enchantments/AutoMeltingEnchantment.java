@@ -84,7 +84,7 @@ public class AutoMeltingEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Обжиг")
+        return Component.text(LanguageManager.get("enchant.automelting.name"))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

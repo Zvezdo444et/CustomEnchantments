@@ -50,289 +50,78 @@ public class CustomEnchCommand implements CommandExecutor, TabCompleter {
             return false;
         }
 
-
         if (args.length < 1) {
-            player.sendMessage("§6Использование: /customench <зачарование> [уровень]");
+            player.sendMessage(LanguageManager.get("command.usage"));
             return false;
         }
 
         String enchantName = args[0].toLowerCase();
+        ProcreatorEnchantments enchant = ENCHANT_MAP.get(enchantName);
+        if (enchant == null) {
+            player.sendMessage(LanguageManager.get("command.usage"));
+            return false;
+        }
 
-
+        boolean levelRequired = enchant.getMaxLevel() > 1;
         int level = 1;
-        boolean b = !(enchantName.equals("curseifrit") || enchantName.equals("lighttrail") || enchantName.equals("automelting") || enchantName.equals("transfer"));
-        if (args.length < 2 && b) {
-            player.sendMessage("§6Использование: /customench <зачарование> [уровень]");
+        if (args.length < 2 && levelRequired) {
+            player.sendMessage(LanguageManager.get("command.usage"));
             return false;
         }
         if (args.length >= 2) {
             try {
                 level = Integer.parseInt(args[1]);
             } catch (NumberFormatException e) {
-                player.sendMessage("§4Вы неверно указали уровень!");
+                player.sendMessage(LanguageManager.get("command.bad-level"));
                 return false;
             }
         }
-        ProcreatorEnchantments enchant = ENCHANT_MAP.get(enchantName);
-
-        if (enchant != null && level > enchant.getMaxLevel() && b) {
-            player.sendMessage("§4Максимальный уровень зачарования " + enchant.getMaxLevel() + "!");
+        if (level > enchant.getMaxLevel() && levelRequired) {
+            player.sendMessage(LanguageManager.get("command.max-level", "max", String.valueOf(enchant.getMaxLevel())));
             return false;
         }
 
         ItemStack item = player.getInventory().getItemInMainHand();
         if (item.getType() == Material.AIR) {
-            player.sendMessage("§4Держите предмет в руке!");
+            player.sendMessage(LanguageManager.get("command.hold-item"));
             return false;
         }
 
-
         ItemMeta meta = item.getItemMeta();
 
-        switch (enchantName) {
-            case "curseifrit":
-                if (level == 0) {
-                    removeEnch(meta, CurseIfritEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!CurseIfritEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на проклятие ифрита!");
-                    return false;
-                }
-
-                meta.addEnchant(CurseIfritEnchantment.INSTANCE, 1, true);
-                updateItemLore(meta, CurseIfritEnchantment.INSTANCE, 1, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на §cПроклятие ифрита");
+        if (level == 0) {
+            if (enchant instanceof PremiumEnchantment) {
+                player.sendMessage(LanguageManager.get("command.cannot-remove"));
                 return true;
-            case "transfer":
-                if (level == 0) {
-                    removeEnch(meta, TransferEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!TransferEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на пересадку!");
-                    return false;
-                }
-
-                meta.addEnchant(TransferEnchantment.INSTANCE, 1, true);
-                updateItemLore(meta, TransferEnchantment.INSTANCE, 1, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Пересадку");
-                return true;
-            case "lightning":
-                if (level == 0) {
-                    removeEnch(meta, LightningEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!LightningEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на Громовержец!");
-                    return false;
-                }
-                meta.addEnchant(LightningEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, LightningEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Громовержец " + level);
-                return true;
-            case "archeology":
-                if (level == 0) {
-                    removeEnch(meta, ArchaeologyEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!ArchaeologyEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на Археологию!");
-                    return false;
-                }
-                meta.addEnchant(ArchaeologyEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, ArchaeologyEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Археологию " + level);
-                return true;
-            case "firespikes":
-                if (level == 0) {
-                    removeEnch(meta, FireSpikesEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!FireSpikesEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на огненные шипы!");
-                    return false;
-                }
-                meta.addEnchant(FireSpikesEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, FireSpikesEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Огненные шипы " + level);
-                return true;
-            case "withering":
-
-                if (level == 0) {
-                    removeEnch(meta, WitheringEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!WitheringEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на иссушение!");
-                    return false;
-                }
-                meta.addEnchant(WitheringEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, WitheringEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Иссушение " + level);
-                return true;
-            case "freezing":
-                if (level == 0) {
-                    removeEnch(meta, FreezingEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!FreezingEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на заморозку!");
-                    return false;
-                }
-                meta.addEnchant(FreezingEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, FreezingEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Заморозку " + level);
-                return true;
-            case "poisoning":
-                if (level == 0) {
-                    removeEnch(meta, PoisoningEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!PoisoningEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на отравление!");
-                    return false;
-                }
-                meta.addEnchant(PoisoningEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, PoisoningEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Отравление " + level);
-                return true;
-            case "hasty":
-                if (level == 0) {
-                    removeEnch(meta, HastyEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!HastyEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на спешный!");
-                    return false;
-                }
-                meta.addEnchant(HastyEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, HastyEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Спешный " + level);
-                return true;
-            case "lighttrail":
-                if (level == 0) {
-                    removeEnch(meta, LightTrailEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!LightTrailEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на светлый след!");
-                    return false;
-                }
-                meta.addEnchant(LightTrailEnchantment.INSTANCE, 1, true);
-                updateItemLore(meta, LightTrailEnchantment.INSTANCE, 1, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Светлый след");
-                return true;
-            case "premium":
-                if (level == 0) {
-                    player.sendMessage("§4Данное зачарование нельзя снять с предмета!");
-                    return true;
-                }
-                if (!PremiumEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на премиум!");
-                    return false;
-                }
-                meta.addEnchant(PremiumEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, PremiumEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Премиум " + level);
-                return true;
-            case "automelting":
-                if (level == 0) {
-                    removeEnch(meta, AutoMeltingEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!AutoMeltingEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на обжиг!");
-                    return false;
-                }
-                meta.addEnchant(AutoMeltingEnchantment.INSTANCE, 1, true);
-                updateItemLore(meta, AutoMeltingEnchantment.INSTANCE, 1, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Обжиг");
-                return true;
-            case "bloodlust":
-                if (level == 0) {
-                    removeEnch(meta, BloodlustEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!BloodlustEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на жажду крови!");
-                    return false;
-                }
-                meta.addEnchant(BloodlustEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, BloodlustEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Жажда крови " + level);
-                return true;
-            case "tilling":
-                if (level == 0) {
-                    removeEnch(meta, TillingEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!TillingEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на эффективную пахоту!");
-                    return false;
-                }
-                meta.addEnchant(TillingEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, TillingEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Эффективная пахота " + level);
-                return true;
-            case "gardening":
-                if (level == 0) {
-                    removeEnch(meta, GardeningEnchantment.INSTANCE, item, enchantName, player);
-                    return true;
-                }
-                if (!GardeningEnchantment.INSTANCE.canEnchantItem(item)) {
-                    player.sendMessage("§4Этот предмет нельзя зачаровать на садоводство!");
-                    return false;
-                }
-                meta.addEnchant(GardeningEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, GardeningEnchantment.INSTANCE, level, enchantName);
-                item.setItemMeta(meta);
-
-                player.sendMessage("§aПредмет зачарован на Садоводство " + level);
-                return true;
+            }
+            removeEnch(meta, enchant, item, enchantName, player);
+            return true;
+        }
+        if (!enchant.canEnchantItem(item)) {
+            player.sendMessage(LanguageManager.get("command.cannot-enchant", "name", enchant.getCustomName()));
+            return false;
         }
 
+        int appliedLevel = levelRequired ? level : 1;
+        meta.addEnchant(enchant, appliedLevel, true);
+        updateItemLore(meta, enchant, appliedLevel, enchantName);
+        item.setItemMeta(meta);
 
-        return false;
+        String levelText = levelRequired ? " " + level : "";
+        String key = enchant instanceof CurseIfritEnchantment ? "command.applied-curse" : "command.applied";
+        player.sendMessage(LanguageManager.get(key, "name", enchant.getCustomName(), "level", levelText));
+        return true;
     }
 
     private void removeEnch(ItemMeta meta, ProcreatorEnchantments enchantment, ItemStack item, String enchantName, Player player) {
         if (!meta.hasEnchant(enchantment)) {
-            player.sendMessage("§4На данном предмете нет зачарования для снятия!");
+            player.sendMessage(LanguageManager.get("command.nothing-to-remove"));
             return;
         }
         meta.removeEnchant(enchantment);
         updateItemLore(meta, enchantment, 0, enchantName);
         item.setItemMeta(meta);
-        player.sendMessage("§aВы успешно сняли зачарование §e" + enchantment.getCustomName() + " §aс предмета!");
+        player.sendMessage(LanguageManager.get("command.removed", "name", enchantment.getCustomName()));
     }
 
     private void updateItemLore(ItemMeta meta, ProcreatorEnchantments enchantment, int level, String enchantName) {

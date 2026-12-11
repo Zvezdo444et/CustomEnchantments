@@ -84,7 +84,7 @@ public class CurseIfritEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Проклятие ифрита")
+        return Component.text(LanguageManager.get("enchant.curseifrit.name"))
                 .color(TextColor.color(0xFF5555))
                 .decoration(TextDecoration.ITALIC, false);
     }

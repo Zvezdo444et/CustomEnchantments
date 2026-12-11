@@ -84,7 +84,7 @@ public class BloodlustEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Жажда крови " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.bloodlust.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

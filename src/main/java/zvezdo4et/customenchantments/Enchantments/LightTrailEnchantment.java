@@ -84,7 +84,7 @@ public class LightTrailEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Светлый след")
+        return Component.text(LanguageManager.get("enchant.lighttrail.name"))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

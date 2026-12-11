@@ -84,7 +84,7 @@ public class GardeningEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Садоводство " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.gardening.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

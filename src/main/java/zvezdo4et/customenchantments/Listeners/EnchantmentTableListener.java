@@ -35,7 +35,7 @@ public class EnchantmentTableListener implements Listener {
             chance = calculateChance(levelCost, enchantLevel);
 
             if (random.nextDouble() < chance) {
-                player.sendMessage("§eВы получили зачарование §aГромовержец " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", LightningEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(LightningEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -60,7 +60,7 @@ public class EnchantmentTableListener implements Listener {
             chance = calculateChance(levelCost, enchantLevel);
 
             if (random.nextDouble() < chance) {
-                player.sendMessage("§eВы получили зачарование §aАрхеология " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", ArchaeologyEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(ArchaeologyEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -86,7 +86,7 @@ public class EnchantmentTableListener implements Listener {
 
 
             if (random.nextDouble() < chance) {
-                player.sendMessage("§eВы получили зачарование §aОгненные шипы " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", FireSpikesEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(FireSpikesEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -108,7 +108,7 @@ public class EnchantmentTableListener implements Listener {
 
         if (CurseIfritEnchantment.INSTANCE.canEnchantItem(item)) {
             if (random.nextInt(100) + 1 < 12) {
-                player.sendMessage("§eВы получили зачарование §cПроклятие ифрита§e!");
+                player.sendMessage(LanguageManager.get("received-curse", "name", CurseIfritEnchantment.INSTANCE.getCustomName(), "level", ""));
                 e.getEnchantsToAdd().put(CurseIfritEnchantment.INSTANCE, 1);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -132,7 +132,7 @@ public class EnchantmentTableListener implements Listener {
             int enchantLevel = calculateEnchantmentLevelWithering(levelCost);
 
             if (random.nextInt(100) + 1 < 13) {
-                player.sendMessage("§eВы получили зачарование §aИссушение " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", WitheringEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(WitheringEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -157,7 +157,7 @@ public class EnchantmentTableListener implements Listener {
             int enchantLevel = calculateEnchantmentLevelFreezing(levelCost);
             if (enchantLevel == 0) return;
             if (random.nextInt(100) + 1 < 6) {
-                player.sendMessage("§eВы получили зачарование §aЗаморозка " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", FreezingEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(FreezingEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -182,7 +182,7 @@ public class EnchantmentTableListener implements Listener {
             int enchantLevel = calculateEnchantmentLevelPoisoning(levelCost);
             if (enchantLevel == 0) return;
             if (random.nextInt(100) + 1 < 22) {
-                player.sendMessage("§eВы получили зачарование §aОтравление " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", PoisoningEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(PoisoningEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -207,7 +207,7 @@ public class EnchantmentTableListener implements Listener {
             int enchantLevel = calculateEnchantmentLevelHasty(levelCost);
 
             if (random.nextInt(100) + 1 < 3) {
-                player.sendMessage("§eВы получили зачарование §6Спешный " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", HastyEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(HastyEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -229,7 +229,7 @@ public class EnchantmentTableListener implements Listener {
 
         if (LightTrailEnchantment.INSTANCE.canEnchantItem(item)) {
             if (random.nextInt(100) + 1 < 20) {
-                player.sendMessage("§eВы получили зачарование §aСветлый след§e!");
+                player.sendMessage(LanguageManager.get("received", "name", LightTrailEnchantment.INSTANCE.getCustomName(), "level", ""));
                 e.getEnchantsToAdd().put(LightTrailEnchantment.INSTANCE, 1);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -263,7 +263,7 @@ public class EnchantmentTableListener implements Listener {
                 return;
             }
 
-                player.sendMessage("§eВы получили зачарование §6Обжиг§e!");
+                player.sendMessage(LanguageManager.get("received", "name", AutoMeltingEnchantment.INSTANCE.getCustomName(), "level", ""));
                 e.getEnchantsToAdd().put(AutoMeltingEnchantment.INSTANCE, 1);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -285,7 +285,7 @@ public class EnchantmentTableListener implements Listener {
         if (BloodlustEnchantment.INSTANCE.canEnchantItem(item)) {
             int enchantLevel = calculateEnchantmentLevelBloodlust(levelCost);
             if (random.nextInt(100) + 1 < 11) {
-                player.sendMessage("§eВы получили зачарование §aЖажда крови " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", BloodlustEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(BloodlustEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -307,7 +307,7 @@ public class EnchantmentTableListener implements Listener {
         if (TillingEnchantment.INSTANCE.canEnchantItem(item)) {
             int enchantLevel = calculateEnchantmentLevelTilling(levelCost);
             if (random.nextInt(100) + 1 < 20) {
-                player.sendMessage("§eВы получили зачарование §aЭффективная пахота " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", TillingEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(TillingEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -329,7 +329,7 @@ public class EnchantmentTableListener implements Listener {
         if (GardeningEnchantment.INSTANCE.canEnchantItem(item)) {
             int enchantLevel = calculateEnchantmentLevelTilling(levelCost);
             if (random.nextInt(100) + 1 < 12) {
-                player.sendMessage("§eВы получили зачарование §aСадоводство " + enchantLevel + "§e!");
+                player.sendMessage(LanguageManager.get("received", "name", GardeningEnchantment.INSTANCE.getCustomName(), "level", " " + enchantLevel));
                 e.getEnchantsToAdd().put(GardeningEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
@@ -350,7 +350,7 @@ public class EnchantmentTableListener implements Listener {
 
         if (TransferEnchantment.INSTANCE.canEnchantItem(item)) {
             if (random.nextInt(100) + 1 < 5) {
-                player.sendMessage("§eВы получили зачарование §6Пересадка§e!");
+                player.sendMessage(LanguageManager.get("received", "name", TransferEnchantment.INSTANCE.getCustomName(), "level", ""));
                 e.getEnchantsToAdd().put(TransferEnchantment.INSTANCE, 1);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;

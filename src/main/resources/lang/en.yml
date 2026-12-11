@@ -1,0 +1,46 @@
+command:
+  usage: "§6Usage: /customench <enchantment> [level]"
+  bad-level: "§4Invalid level!"
+  max-level: "§4Max level of this enchantment is {max}!"
+  hold-item: "§4Hold an item in your hand!"
+  cannot-enchant: "§4This item cannot be enchanted with {name}!"
+  applied: "§aEnchanted with {name}{level}"
+  applied-curse: "§aEnchanted with §c{name}"
+  cannot-remove: "§4This enchantment cannot be removed from an item!"
+  nothing-to-remove: "§4This item has no enchantment to remove!"
+  removed: "§aSuccessfully removed §e{name} §afrom the item!"
+
+received: "§eYou received the enchantment §a{name}{level}§e!"
+received-curse: "§eYou received the enchantment §c{name}§e!"
+
+enchant:
+  bloodlust:
+    name: "Bloodlust"
+  freezing:
+    name: "Freezing"
+  lightning:
+    name: "Lightning"
+  lighttrail:
+    name: "Light Trail"
+  poisoning:
+    name: "Poisoning"
+  withering:
+    name: "Withering"
+  curseifrit:
+    name: "Ifrit's Curse"
+  firespikes:
+    name: "Fire Spikes"
+  archeology:
+    name: "Archaeology"
+  automelting:
+    name: "Auto-Melting"
+  gardening:
+    name: "Gardening"
+  hasty:
+    name: "Hasty"
+  premium:
+    name: "Premium"
+  tilling:
+    name: "Efficient Tilling"
+  transfer:
+    name: "Transplant"

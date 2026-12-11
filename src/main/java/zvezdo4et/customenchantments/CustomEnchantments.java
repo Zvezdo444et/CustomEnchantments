@@ -22,6 +22,7 @@ public final class CustomEnchantments extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+        LanguageManager.init(this);
         registerCustomEnchantments();
 
         getCommand("customench").setExecutor(new CustomEnchCommand());

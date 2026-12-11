@@ -89,7 +89,7 @@ public class LightningEnchantment extends ProcreatorEnchantments {
 
     @Override
     public @NotNull Component displayName(int level) {
-        return Component.text("Громовержец " + toRoman(level))
+        return Component.text(LanguageManager.get("enchant.lightning.name") + " " + toRoman(level))
                 .color(TextColor.color(0xAAAAAA))
                 .decoration(TextDecoration.ITALIC, false);
     }

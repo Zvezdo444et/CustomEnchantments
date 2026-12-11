@@ -1,0 +1,46 @@
+command:
+  usage: "§6Использование: /customench <зачарование> [уровень]"
+  bad-level: "§4Вы неверно указали уровень!"
+  max-level: "§4Максимальный уровень зачарования {max}!"
+  hold-item: "§4Держите предмет в руке!"
+  cannot-enchant: "§4Этот предмет нельзя зачаровать на {name}!"
+  applied: "§aПредмет зачарован на {name}{level}"
+  applied-curse: "§aПредмет зачарован на §c{name}"
+  cannot-remove: "§4Данное зачарование нельзя снять с предмета!"
+  nothing-to-remove: "§4На данном предмете нет зачарования для снятия!"
+  removed: "§aВы успешно сняли зачарование §e{name} §aс предмета!"
+
+received: "§eВы получили зачарование §a{name}{level}§e!"
+received-curse: "§eВы получили зачарование §c{name}§e!"
+
+enchant:
+  bloodlust:
+    name: "Жажда крови"
+  freezing:
+    name: "Заморозка"
+  lightning:
+    name: "Громовержец"
+  lighttrail:
+    name: "Светлый след"
+  poisoning:
+    name: "Отравление"
+  withering:
+    name: "Иссушение"
+  curseifrit:
+    name: "Проклятие ифрита"
+  firespikes:
+    name: "Огненные шипы"
+  archeology:
+    name: "Археология"
+  automelting:
+    name: "Обжиг"
+  gardening:
+    name: "Садоводство"
+  hasty:
+    name: "Спешный"
+  premium:
+    name: "Премиум"
+  tilling:
+    name: "Эффективная пахота"
+  transfer:
+    name: "Пересадка"
