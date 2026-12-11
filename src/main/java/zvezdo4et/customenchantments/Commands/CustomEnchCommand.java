@@ -27,7 +27,7 @@ public class CustomEnchCommand implements CommandExecutor, TabCompleter {
     static {
 
         ENCHANT_MAP.put("lightning", LightningEnchantment.INSTANCE);
-        ENCHANT_MAP.put("archeology", ArcheologyEnchantment.INSTANCE);
+        ENCHANT_MAP.put("archeology", ArchaeologyEnchantment.INSTANCE);
         ENCHANT_MAP.put("firespikes", FireSpikesEnchantment.INSTANCE);
         ENCHANT_MAP.put("withering", WitheringEnchantment.INSTANCE);
         ENCHANT_MAP.put("freezing", FreezingEnchantment.INSTANCE);
@@ -139,15 +139,15 @@ public class CustomEnchCommand implements CommandExecutor, TabCompleter {
                 return true;
             case "archeology":
                 if (level == 0) {
-                    removeEnch(meta, ArcheologyEnchantment.INSTANCE, item, enchantName, player);
+                    removeEnch(meta, ArchaeologyEnchantment.INSTANCE, item, enchantName, player);
                     return true;
                 }
-                if (!ArcheologyEnchantment.INSTANCE.canEnchantItem(item)) {
+                if (!ArchaeologyEnchantment.INSTANCE.canEnchantItem(item)) {
                     player.sendMessage("§4Этот предмет нельзя зачаровать на Археологию!");
                     return false;
                 }
-                meta.addEnchant(ArcheologyEnchantment.INSTANCE, level, true);
-                updateItemLore(meta, ArcheologyEnchantment.INSTANCE, level, enchantName);
+                meta.addEnchant(ArchaeologyEnchantment.INSTANCE, level, true);
+                updateItemLore(meta, ArchaeologyEnchantment.INSTANCE, level, enchantName);
                 item.setItemMeta(meta);
 
                 player.sendMessage("§aПредмет зачарован на Археологию " + level);
@@ -177,7 +177,6 @@ public class CustomEnchCommand implements CommandExecutor, TabCompleter {
                     player.sendMessage("§4Этот предмет нельзя зачаровать на иссушение!");
                     return false;
                 }
-                System.out.println("ДО: Иссушения=" + meta.hasEnchant(PoisoningEnchantment.INSTANCE));
                 meta.addEnchant(WitheringEnchantment.INSTANCE, level, true);
                 updateItemLore(meta, WitheringEnchantment.INSTANCE, level, enchantName);
                 item.setItemMeta(meta);

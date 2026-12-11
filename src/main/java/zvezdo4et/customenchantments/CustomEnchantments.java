@@ -13,15 +13,15 @@ import java.lang.reflect.Field;
 
 public final class CustomEnchantments extends JavaPlugin {
 
-    private static CustomEnchantments instanse;
+    private static CustomEnchantments instance;
 
     public static CustomEnchantments getInstance() {
-        return instanse;
+        return instance;
     }
 
     @Override
     public void onEnable() {
-        instanse = this;
+        instance = this;
         registerCustomEnchantments();
 
         getCommand("customench").setExecutor(new CustomEnchCommand());
@@ -58,8 +58,8 @@ public final class CustomEnchantments extends JavaPlugin {
             if (Enchantment.getByKey(LightningEnchantment.INSTANCE.getKey()) == null) {
                 Enchantment.registerEnchantment(LightningEnchantment.INSTANCE);
             }
-            if (Enchantment.getByKey(ArcheologyEnchantment.INSTANCE.getKey()) == null) {
-                Enchantment.registerEnchantment(ArcheologyEnchantment.INSTANCE);
+            if (Enchantment.getByKey(ArchaeologyEnchantment.INSTANCE.getKey()) == null) {
+                Enchantment.registerEnchantment(ArchaeologyEnchantment.INSTANCE);
             }
             if (Enchantment.getByKey(CurseIfritEnchantment.INSTANCE.getKey()) == null) {
                 Enchantment.registerEnchantment(CurseIfritEnchantment.INSTANCE);
@@ -99,7 +99,7 @@ public final class CustomEnchantments extends JavaPlugin {
             }
 
         } catch (Exception ex) {
-            ex.printStackTrace();
+            getLogger().warning("Failed to register custom enchantments: " + ex.getMessage());
         }
     }
 

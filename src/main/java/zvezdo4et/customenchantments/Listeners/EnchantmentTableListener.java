@@ -55,13 +55,13 @@ public class EnchantmentTableListener implements Listener {
 
         }
 
-        if (ArcheologyEnchantment.INSTANCE.canEnchantItem(item)) {
-            int enchantLevel = calculateEnchantmentLevelArcheology(levelCost);
+        if (ArchaeologyEnchantment.INSTANCE.canEnchantItem(item)) {
+            int enchantLevel = calculateEnchantmentLevelArchaeology(levelCost);
             chance = calculateChance(levelCost, enchantLevel);
 
             if (random.nextDouble() < chance) {
                 player.sendMessage("§eВы получили зачарование §aАрхеология " + enchantLevel + "§e!");
-                e.getEnchantsToAdd().put(ArcheologyEnchantment.INSTANCE, enchantLevel);
+                e.getEnchantsToAdd().put(ArchaeologyEnchantment.INSTANCE, enchantLevel);
                 Bukkit.getScheduler().runTask(CustomEnchantments.getInstance(), () -> {
                     if (item == null || !item.hasItemMeta()) return;
 
@@ -71,7 +71,7 @@ public class EnchantmentTableListener implements Listener {
                         lore = new ArrayList<>();
                     }
 
-                    lore.add(0, ArcheologyEnchantment.INSTANCE.displayName(enchantLevel));
+                    lore.add(0, ArchaeologyEnchantment.INSTANCE.displayName(enchantLevel));
 
                     meta.lore(lore);
                     item.setItemMeta(meta);
@@ -382,7 +382,7 @@ public class EnchantmentTableListener implements Listener {
             return 1;
         }
     }
-    private int calculateEnchantmentLevelArcheology(int levelCost) {
+    private int calculateEnchantmentLevelArchaeology(int levelCost) {
         if (levelCost >= 30) {
             return random.nextInt(2) + 2;
         } else if (levelCost >= 20) {

@@ -144,8 +144,8 @@ public class BlockBreakListener implements Listener {
         if (item.getType() == Material.AIR || !item.hasItemMeta()) return;
 
         ItemMeta meta = item.getItemMeta();
-        if (meta.hasEnchant(ArcheologyEnchantment.INSTANCE)) {
-            level = meta.getEnchantLevel(ArcheologyEnchantment.INSTANCE);
+        if (meta.hasEnchant(ArchaeologyEnchantment.INSTANCE)) {
+            level = meta.getEnchantLevel(ArchaeologyEnchantment.INSTANCE);
             toolName = item.getType().toString();
 
             if (toolName.endsWith("_SHOVEL")) {
@@ -163,7 +163,7 @@ public class BlockBreakListener implements Listener {
                         blockType == Material.MYCELIUM)) return;
 
 
-                ArcheologyEnchantment.INSTANCE.onBreak(player, e, level);
+                ArchaeologyEnchantment.INSTANCE.onBreak(player, e, level);
 
             } else if (toolName.endsWith("_PICKAXE")) {
 
@@ -223,7 +223,7 @@ public class BlockBreakListener implements Listener {
                         blockType == Material.END_STONE_BRICKS)) return;
 
 
-                ArcheologyEnchantment.INSTANCE.onBreak(player, e, level);
+                ArchaeologyEnchantment.INSTANCE.onBreak(player, e, level);
 
             } else
                 return;

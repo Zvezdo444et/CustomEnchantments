@@ -23,11 +23,11 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-public class ArcheologyEnchantment extends ProcreatorEnchantments {
+public class ArchaeologyEnchantment extends ProcreatorEnchantments {
     private final Random random = new Random();
-    public static final ArcheologyEnchantment INSTANCE = new ArcheologyEnchantment();
+    public static final ArchaeologyEnchantment INSTANCE = new ArchaeologyEnchantment();
 
-    private ArcheologyEnchantment() {
+    private ArchaeologyEnchantment() {
         super(
                 new NamespacedKey(CustomEnchantments.getInstance(), "archeology"),
                 "Археология",

@@ -26,7 +26,7 @@ public class GrindstoneListener implements Listener {
     private final List<ProcreatorEnchantments> customEnchants = Arrays.asList(
             CurseIfritEnchantment.INSTANCE,
             LightningEnchantment.INSTANCE,
-            ArcheologyEnchantment.INSTANCE,
+            ArchaeologyEnchantment.INSTANCE,
             FireSpikesEnchantment.INSTANCE,
             WitheringEnchantment.INSTANCE,
             FreezingEnchantment.INSTANCE,
@@ -291,8 +291,8 @@ public class GrindstoneListener implements Listener {
         if (meta.hasEnchant(LightningEnchantment.INSTANCE)) {
             xp += meta.getEnchantLevel(LightningEnchantment.INSTANCE) * 3;
         }
-        if (meta.hasEnchant(ArcheologyEnchantment.INSTANCE)) {
-            xp += meta.getEnchantLevel(ArcheologyEnchantment.INSTANCE) * 2;
+        if (meta.hasEnchant(ArchaeologyEnchantment.INSTANCE)) {
+            xp += meta.getEnchantLevel(ArchaeologyEnchantment.INSTANCE) * 2;
         }
         if (meta.hasEnchant(FireSpikesEnchantment.INSTANCE)) {
             xp += meta.getEnchantLevel(FireSpikesEnchantment.INSTANCE) * 3;

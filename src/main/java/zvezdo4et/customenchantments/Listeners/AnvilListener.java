@@ -21,7 +21,7 @@ public class AnvilListener implements Listener {
 
     private final List<ProcreatorEnchantments> customEnchants = List.of(
             LightningEnchantment.INSTANCE,
-            ArcheologyEnchantment.INSTANCE,
+            ArchaeologyEnchantment.INSTANCE,
             FireSpikesEnchantment.INSTANCE,
             CurseIfritEnchantment.INSTANCE,
             WitheringEnchantment.INSTANCE,

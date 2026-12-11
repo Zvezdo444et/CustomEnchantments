@@ -14,7 +14,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import zvezdo4et.customenchantments.Enchantments.*;
 
-import java.util.Objects;
 import java.util.Random;
 
 public class EntityByEntityDamageListener implements Listener {
@@ -22,30 +21,25 @@ public class EntityByEntityDamageListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityDmg(EntityDamageByEntityEvent e) {
-        int level;
-        int chance;
-        Entity damaged;
-        String materialName;
         if (!(e.getDamager() instanceof LivingEntity attacker)) return;
+        if (attacker.getEquipment() == null) return;
 
-        ItemStack item = Objects.requireNonNull(attacker.getEquipment()).getItemInMainHand();
-
+        ItemStack item = attacker.getEquipment().getItemInMainHand();
         if (item.getType() == Material.AIR || !item.hasItemMeta()) return;
         ItemMeta meta = item.getItemMeta();
+        if (meta == null) return;
 
-        if (meta.hasEnchant(FreezingEnchantment.INSTANCE)) {
+        // Каждое зачарование проверяется независимо: несоответствие типа предмета
+        // пропускает только это зачарование, а не все остальные на предмете.
+        String materialName = item.getType().toString();
+        boolean isSword = materialName.endsWith("_SWORD");
+        boolean isAxe = materialName.endsWith("_AXE");
+        Entity damaged = e.getEntity();
 
-            level = meta.getEnchantLevel(FreezingEnchantment.INSTANCE);
-
-            materialName = item.getType().toString();
-
-            if (!materialName.endsWith("_SWORD")) return;
-
-
-            damaged = e.getEntity();
+        if (isSword && meta.hasEnchant(FreezingEnchantment.INSTANCE)) {
+            int level = meta.getEnchantLevel(FreezingEnchantment.INSTANCE);
             if (damaged instanceof LivingEntity livingDamaged) {
-                chance = random.nextInt(100) + 1;
-
+                int chance = random.nextInt(100) + 1;
                 switch (level) {
                     case 1:
                         if (chance <= 20) {
@@ -81,25 +75,16 @@ public class EntityByEntityDamageListener implements Listener {
                 }
             }
         }
-        if (meta.hasEnchant(LightningEnchantment.INSTANCE)) {
-            level = meta.getEnchantLevel(LightningEnchantment.INSTANCE);
-            materialName = item.getType().toString();
-            if (!materialName.endsWith("_AXE")) return;
+
+        if (isAxe && meta.hasEnchant(LightningEnchantment.INSTANCE)) {
+            int level = meta.getEnchantLevel(LightningEnchantment.INSTANCE);
             LightningEnchantment.INSTANCE.onHit(e, level);
         }
-        if (meta.hasEnchant(PoisoningEnchantment.INSTANCE)) {
 
-            level = meta.getEnchantLevel(PoisoningEnchantment.INSTANCE);
-
-            materialName = item.getType().toString();
-
-            if (!(materialName.endsWith("_SWORD") || materialName.endsWith("_AXE"))) return;
-
-
-            damaged = e.getEntity();
+        if ((isSword || isAxe) && meta.hasEnchant(PoisoningEnchantment.INSTANCE)) {
+            int level = meta.getEnchantLevel(PoisoningEnchantment.INSTANCE);
             if (damaged instanceof LivingEntity livingDamaged) {
-                chance = random.nextInt(100) + 1;
-
+                int chance = random.nextInt(100) + 1;
                 switch (level) {
                     case 1:
                         if (chance <= 25) {
@@ -126,19 +111,11 @@ public class EntityByEntityDamageListener implements Listener {
                 }
             }
         }
-        if (meta.hasEnchant(WitheringEnchantment.INSTANCE)) {
 
-            level = meta.getEnchantLevel(WitheringEnchantment.INSTANCE);
-
-            materialName = item.getType().toString();
-
-            if (!materialName.endsWith("_SWORD")) return;
-
-
-            damaged = e.getEntity();
+        if (isSword && meta.hasEnchant(WitheringEnchantment.INSTANCE)) {
+            int level = meta.getEnchantLevel(WitheringEnchantment.INSTANCE);
             if (damaged instanceof LivingEntity livingDamaged) {
-                chance = random.nextInt(100) + 1;
-
+                int chance = random.nextInt(100) + 1;
                 switch (level) {
                     case 1:
                         if (chance <= 20) {
@@ -184,21 +161,13 @@ public class EntityByEntityDamageListener implements Listener {
                             ));
                         }
                         break;
-
                 }
             }
-
         }
-        if (meta.hasEnchant(LightTrailEnchantment.INSTANCE)) {
 
-            materialName = item.getType().toString();
-
-            if (!(materialName.endsWith("_SWORD") || materialName.endsWith("_AXE"))) return;
-
-            damaged = e.getEntity();
+        if ((isSword || isAxe) && meta.hasEnchant(LightTrailEnchantment.INSTANCE)) {
             if (damaged instanceof LivingEntity livingDamaged) {
-                chance = random.nextInt(100) + 1;
-
+                int chance = random.nextInt(100) + 1;
                 if (chance <= 5) {
                     livingDamaged.addPotionEffect(new PotionEffect(
                             PotionEffectType.GLOWING,
@@ -207,19 +176,13 @@ public class EntityByEntityDamageListener implements Listener {
                             true,
                             false
                     ));
-
                 }
             }
-
         }
-        if (meta.hasEnchant(HastyEnchantment.INSTANCE)) {
 
-            materialName = item.getType().toString();
-            level = meta.getEnchantLevel(HastyEnchantment.INSTANCE);
-            if (!materialName.endsWith("_AXE")) return;
-
-            Player player = (Player) e.getDamager();
-            chance = random.nextInt(100) + 1;
+        if (isAxe && meta.hasEnchant(HastyEnchantment.INSTANCE) && attacker instanceof Player player) {
+            int level = meta.getEnchantLevel(HastyEnchantment.INSTANCE);
+            int chance = random.nextInt(100) + 1;
             switch (level) {
                 case 1:
                     if (chance <= 20) {
@@ -230,7 +193,6 @@ public class EntityByEntityDamageListener implements Listener {
                                 true,
                                 true
                         ));
-
                     }
                     break;
                 case 2:
@@ -242,22 +204,15 @@ public class EntityByEntityDamageListener implements Listener {
                                 true,
                                 true
                         ));
-
                     }
                     break;
             }
-
         }
 
-        if (meta.hasEnchant(BloodlustEnchantment.INSTANCE)) {
-            materialName = item.getType().toString();
-            level = meta.getEnchantLevel(BloodlustEnchantment.INSTANCE);
-            if (!(materialName.endsWith("_AXE") || materialName.endsWith("_SWORD"))) return;
-            Player damager = (Player) e.getDamager();
-            damaged = e.getEntity();
-
+        if ((isSword || isAxe) && meta.hasEnchant(BloodlustEnchantment.INSTANCE) && attacker instanceof Player damager) {
+            int level = meta.getEnchantLevel(BloodlustEnchantment.INSTANCE);
             if (damaged instanceof LivingEntity livingDamaged) {
-                chance = random.nextInt(100) + 1;
+                int chance = random.nextInt(100) + 1;
                 switch (level) {
                     case 1:
                         if (chance <= 6) {
@@ -281,18 +236,16 @@ public class EntityByEntityDamageListener implements Listener {
                         break;
                 }
             }
-
         }
     }
+
     private void spawnFreezingEffects(Location location) {
         World world = location.getWorld();
         if (world == null) return;
         Location center = location.clone().add(0.5, 1.0, 0.5);
 
         world.spawnParticle(Particle.SNOW_SHOVEL, center, 30, 0.8, 0.5, 0.8, 0.05);
-
         world.spawnParticle(Particle.CLOUD, center, 15, 0.4, 0.2, 0.4, 0.01);
-
         world.spawnParticle(Particle.ASH, center, 10, 0.3, 0.1, 0.3, 0);
 
         world.playSound(center, Sound.BLOCK_GLASS_BREAK, 0.3f, 1.5f);
@@ -301,14 +254,10 @@ public class EntityByEntityDamageListener implements Listener {
 
     private void applyBloodlust(LivingEntity damaged, Player damager, double hearts) {
         double damage = hearts * 2;
-        double newDamagedHelth = damaged.getHealth() - damage;
-        if (newDamagedHelth < 0) newDamagedHelth = 0;
-        damaged.setHealth(newDamagedHelth);
+        double newDamagedHealth = Math.max(0, damaged.getHealth() - damage);
+        damaged.setHealth(newDamagedHealth);
 
-        double newAttackerHealth = damager.getHealth() + damage;
-        double maxHealth = damager.getMaxHealth();
-        if (newAttackerHealth > maxHealth) newAttackerHealth = maxHealth;
+        double newAttackerHealth = Math.min(damager.getMaxHealth(), damager.getHealth() + damage);
         damager.setHealth(newAttackerHealth);
-
     }
 }
