@@ -26,26 +26,26 @@ A plugin for Minecraft servers (Paper/Spigot, version 1.16.5) that expands the s
 
 | Name | Max level | Item | Description |
 | :--- | :---: | :--- | :--- |
-| Жажда крови | 4 | Sword, Axe | Restores health to the attacker by stealing hearts from the enemy. Chance and drain increase with level. |
-| Заморозка | 2 | Sword | Applies a slowing effect to the enemy. Chance and duration increase with level. |
-| Громовержец | 5 | Axe | Strikes the enemy with a lightning bolt, dealing significant damage. Chance increases with level. |
-| Светлый след | 1 | Sword, Axe | Highlights the enemy for a while. |
-| Отравление | 2 | Sword, Axe | Applies a poisoning effect to the enemy. Chance and effect strength increase with level. |
-| Иссушение | 4 | Sword | Applies a withering effect to the enemy. Chance and effect strength increase with level. |
-| Проклятие ифрита | 1 | Chestplate | While worn, prevents fire damage, but the wearer still takes damage from water and rain. |
-| Огненные шипы | 4 | Chestplate | Ignites a player who attacks a player/mob wearing this chestplate. Ignite duration and damage to the chestplate increase with level. |
+| Bloodlust | 4 | Sword, Axe | Restores health to the attacker by stealing hearts from the enemy. Chance and drain increase with level. |
+| Freezing | 2 | Sword | Applies a slowing effect to the enemy. Chance and duration increase with level. |
+| Lightning | 5 | Axe | Strikes the enemy with a lightning bolt, dealing significant damage. Chance increases with level. |
+| Light Trail | 1 | Sword, Axe | Highlights the enemy for a while. |
+| Poisoning | 2 | Sword, Axe | Applies a poisoning effect to the enemy. Chance and effect strength increase with level. |
+| Withering | 4 | Sword | Applies a withering effect to the enemy. Chance and effect strength increase with level. |
+| Ifrit's Curse | 1 | Chestplate | While worn, prevents fire damage, but the wearer still takes damage from water and rain. |
+| Fire Spikes | 4 | Chestplate | Ignites a player who attacks a player/mob wearing this chestplate. Ignite duration and damage to the chestplate increase with level. |
 
 ### ⛏️ Tools and mining
 
 | Name | Max level | Item | Description |
 | :--- | :---: | :--- | :--- |
-| Археология | 3 | Shovel, Pickaxe | Allows you to find rare artifacts with a chance. Chance increases with level. |
-| Обжиг | 1 | Axe, Shovel, Pickaxe | Smelts the broken block automatically. |
-| Садоводство | 3 | Hoe | Allows you to plant seeds from your inventory by right-clicking. Planting area increases with level. |
-| Спешный | 2 | Axe, Pickaxe | Applies the "Haste" effect to the player using the tool. Chance and effect strength increase with level. |
-| Премиум | 3 | Sword, Pickaxe | Allows you to gain more experience. Bonus XP increases with level. |
-| Эффективная пахота | 3 | Hoe | Allows you to till a larger area. Area increases with level. |
-| Пересадка | 1 | Hoe, Axe | The crop replants itself automatically during harvesting. |
+| Archaeology | 3 | Shovel, Pickaxe | Allows you to find rare artifacts with a chance. Chance increases with level. |
+| Auto-Melting | 1 | Axe, Shovel, Pickaxe | Smelts the broken block automatically. |
+| Gardening | 3 | Hoe | Allows you to plant seeds from your inventory by right-clicking. Planting area increases with level. |
+| Hasty | 2 | Axe, Pickaxe | Applies the "Haste" effect to the player using the tool. Chance and effect strength increase with level. |
+| Premium | 3 | Sword, Pickaxe | Allows you to gain more experience. Bonus XP increases with level. |
+| Efficient Tilling | 3 | Hoe | Allows you to till a larger area. Area increases with level. |
+| Transplant | 1 | Hoe, Axe | The crop replants itself automatically during harvesting. |
 
 ---
 
